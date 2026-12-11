@@ -1796,9 +1796,9 @@ async function row12() {
     const okArea = m0.json.items.find((x) => x.id === 'Q-3').area === 'Q' && m0.json.areas.some((x) => x.id === 'Q' && x.title === 'Q') && m0.json.areas.some((x) => x.id === 'A');
     const m2 = C.mergeTracker(m1.json, { remove: ['Q-3', 'NONE'] }, { now });
     const okRemove = m2.removed === 1 && m2.changed && m2.json.items.length === 1;
-    const many = []; for (let i = 0; i < 305; i++) many.push({ id: `M-${i}` });
+    const many = []; for (let i = 0; i < 505; i++) many.push({ id: `M-${i}` });
     const m3 = C.mergeTracker(null, { items: many.concat([{ id: '-bad' }, { id: 'x'.repeat(17) }, { id: 'L-1', title: '가'.repeat(700), ai: { status: 'weird' }, user: { status: 'weird' } }]) }, { now });
-    const okLimit = m3.json.items.length === 300 && !m3.json.items.some((x) => x.id === '-bad' || x.id.length > 16);
+    const okLimit = m3.json.items.length === 500 && !m3.json.items.some((x) => x.id === '-bad' || x.id.length > 16);
     const m3b = C.mergeTracker(m0.json, { items: [{ id: 'L-1', title: '가'.repeat(700), ai: { status: 'weird' }, user: { status: 'weird' } }] }, { now });
     const l1 = m3b.json.items.find((x) => x.id === 'L-1');
     const okCap = l1.title.length === 600 && l1.ai.status === '-' && l1.user.status === '';
@@ -2401,15 +2401,15 @@ async function row13() {
     rec(13, '(b) md sha 안정·RESULTS 항상 빈 칸', '2회 동일·휘발 6키 무관·ai/user 채워진 json 도 [x] 0·현재 AI 열에 판정', `same=${sha(m1) === sha(m2)} vol=${sha(m1) === sha(m3)} x=${x4} ai=${m4.includes('ok 정상 (codex) 근거1')}`,
       sha(m1) === sha(m2) && sha(m1) === sha(m3) && x4 === 0 && m4.includes('ok 정상 (codex) 근거1') && m4.includes('fail 문제'));
   }
-  // (c) limits 300 / 600
+  // (c) limits 500 / 600
   {
-    const items = []; for (let i = 0; i < 305; i++) items.push({ id: `M-${i}`, area: 'M', title: i === 0 ? '가'.repeat(700) : 't' });
+    const items = []; for (let i = 0; i < 505; i++) items.push({ id: `M-${i}`, area: 'M', title: i === 0 ? '가'.repeat(700) : 't' });
     const md = M.buildChecklistMd({ items, areas: [] }, { anchor: AX });
     const nRes = md.split('\n').filter((l) => /^- \[ \] M-/.test(l)).length;
     const nRow = md.split('\n').filter((l) => /^\| M-/.test(l)).length;
     const row0 = md.split('\n').find((l) => l.startsWith('| M-0 |')) || '';
     const tlen = (row0.split(' | ')[2] || '').length;
-    rec(13, '(c) md 상한 300·600', 'RESULTS 300줄·표 300행·셀 600자', `res=${nRes} rows=${nRow} cell=${tlen}`, nRes === 300 && nRow === 300 && tlen === 600);
+    rec(13, '(c) md 상한 500·600', 'RESULTS 500줄·표 500행·셀 600자', `res=${nRes} rows=${nRow} cell=${tlen}`, nRes === 500 && nRow === 500 && tlen === 600);
   }
   // (d) D.md = file md (except the anchor line), no absolute anchor path in D.md
   const aD = P('t21d'); fs.mkdirSync(aD, { recursive: true });

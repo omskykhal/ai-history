@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.13.1 — 2026-12-11
+
+- Tracker item limit raised from 300 to 500 (`TRACKER_ITEMS_MAX`). A tracker that already held 300 items dropped every new item without a message; areas and notes were still merged, so the page showed empty areas. The checklist Markdown uses the same limit. README limits updated.
+
 ## 0.13.0 — 2026-11-17
 
 Antigravity CLI (`agy`) support. Measured on agy 1.5.9, Windows: all six of its hook events fire from a workspace `.agents/hooks.json`, the four that ai-history registers also fire from the global `~/.gemini/config/hooks.json`, injected system messages are followed by the model, and a `Stop` hook can continue the turn.
