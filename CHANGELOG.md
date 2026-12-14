@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.14.0 — 2026-12-15
+
+- Added cross-device project preflight and a concise handoff card. The check distinguishes changes on this device, the Git remote, and separately shared device snapshots, and reports unknown or stale data explicitly.
+- Keeping devices on the same version never happens automatically. Only an explicitly previewed handoff snapshot is shared; raw logs and configuration are not included.
+- Added a terminal check and regression coverage; existing history hooks remain available.
+
 ## 0.13.1 — 2026-12-11
 
 - Tracker item limit raised from 300 to 500 (`TRACKER_ITEMS_MAX`). A tracker that already held 300 items dropped every new item without a message; areas and notes were still merged, so the page showed empty areas. The checklist Markdown uses the same limit. README limits updated.

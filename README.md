@@ -1,5 +1,7 @@
 # ai-history
 
+**New in 0.14.0:** [Cross-device preflight and private handoff](PREFLIGHT.ko.md). Check this device, the Git remote, and explicitly shared notes before work starts.
+
 **One shared, human-readable work history for Claude Code, OpenAI Codex, Grok, Kimi and Cursor, per project, written automatically by hooks.**
 
 [한국어 README](README.ko.md)

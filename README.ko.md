@@ -1,5 +1,7 @@
 # ai-history
 
+**0.14.0 새 기능:** [다른 기기에서 이어하기와 작업 전 확인](PREFLIGHT.ko.md). 작업 전에 이 기기, Git, 다른 노트북과의 차이를 확인하세요.
+
 **Claude Code·OpenAI Codex·Grok·Kimi·Cursor 가 프로젝트마다 하나의 작업 히스토리를 자동으로 함께 쓰는 훅.**
 
 [English README](README.md)

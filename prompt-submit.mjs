@@ -90,7 +90,14 @@ runHook(async () => {
   }
   // History held from session start (Grok, Kimi) and the named project's history share one slot
   const held = readPending(data.session_id, env);
-  const reader = mentionReader || (held && held.reader) || ''; // the anchor moved with this prompt → the old folder's record is dropped
+// AI_HISTORY_PREFLIGHT_V1
+  let preflight = "";
+  try {
+    const { hookPreflight } = await import("./preflight.mjs");
+    const historyName = typeof historyDirName === "function" ? historyDirName(env) : (env.AUTO_HISTORY_DIRNAME || ".ai-history");
+    if (typeof raw === "string") preflight = hookPreflight(r.anchor, raw, historyName);
+  } catch { /* 기존 기록은 점검 오류와 별개로 유지한다. */ }
+  const reader = [preflight, mentionReader || (held && held.reader) || ''].filter(Boolean).join('\n\n'); // the anchor moved with this prompt → the old folder's record is dropped
   if (hasToolContext()) { // Grok, Cursor: prompt-time output does not reach the model → delivered after the first tool, or at Stop
     writePending(data.session_id, { reader, instruction }, env);
     return;

@@ -1,6 +1,6 @@
 {
   "name": "ai-history",
-  "version": "0.13.1",
+  "version": "0.14.0",
   "description": "One shared, human-readable work history per project for Claude Code, OpenAI Codex, Grok, Kimi and Cursor, written automatically by hooks.",
   "type": "module",
   "private": true,
@@ -31,7 +31,7 @@
     "node": ">=18"
   },
   "scripts": {
-    "test": "node test/run-tests.mjs && node test/run-agent-tests.mjs && node test/run-cursor-tests.mjs",
+    "test": "node test/run-tests.mjs && node test/run-agent-tests.mjs && node test/run-cursor-tests.mjs && node preflight.test.mjs",
     "install-hooks": "node install.mjs --install",
     "status": "node install.mjs --status"
   }
